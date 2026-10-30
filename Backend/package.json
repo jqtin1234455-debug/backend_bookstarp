@@ -12,10 +12,10 @@
     "type": "git",
     "url": "git+https://github.com/Akhilesh-Rastogi-au19/bookStroeApp.git"
   },
-  "author": "Akhil",
-  "license": "ISC",
+  "author": "Jatin Yadav",
+  "license": "BJ",
   "bugs": {
-    "url": "https://github.com/Akhilesh-Rastogi-au19/bookStroeApp/issues"
+    "url": ""
   },
   "homepage": "https://github.com/Akhilesh-Rastogi-au19/bookStroeApp#readme",
   "dependencies": {
