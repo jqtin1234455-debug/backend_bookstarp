@@ -1,5 +1,5 @@
 import React from "react";
-import { useAuth } from "../context/AuthProvider";
+import { useAuth } from "../context/AuthContext";
 
 function Logout() {
   const [authUser, setAutUser] = useAuth();
@@ -60,4 +60,3 @@ export default Logout;
 // }
 
 // export default Logout;
-

@@ -2,18 +2,18 @@ import React, { useEffect } from 'react';
 import {useState} from 'react';
 import Login from '../components/Login.jsx';
 import Logout from "./Logout";
-import { useAuth } from "../context/AuthProvider";
+import { useAuth } from "../context/AuthContext";
 
 
 
 function Navbar() { 
   
-   const [authUser, setAuthUser] = useAuth();
+   const [authUser] = useAuth();
   //  console.log(authUser)
    const [theme,setTheme] = useState(localStorage.getItem("theme")?localStorage.getItem('theme') :"light")
 
-    const element=document.documentElement;  
     useEffect(() => {
+      const element = document.documentElement;
       if(theme === 'dark'){
         element.classList.add('dark');
         localStorage.setItem('theme','dark')

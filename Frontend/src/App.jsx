@@ -4,12 +4,11 @@ import { Navigate,Route, Routes } from "react-router-dom";
 import Courses from "./courses/Courses";
 import Signup from "./components/Signup";
 import Contact from "./components/Contact";
-import { useAuth } from "./context/AuthProvider"
+import { useAuth } from "./context/AuthContext"
 
 
 function App() {
-  const [authUser, setAuthUser] = useAuth();
-  console.log(authUser);
+  const [authUser] = useAuth();
 
   return (
     <>
