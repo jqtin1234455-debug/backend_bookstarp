@@ -10,24 +10,31 @@ const app = express();
 dotenv.config();
 
 const PORT = process.env.PORT || 4000;
-const URI = process.env.MongoDBURI;
+const URI = process.env.MONGODB_URI || process.env.MongoDBURI;
 
 // MongoDB connect
 
+if (!URI) {
+  console.error("MONGODB_URI is not configured");
+  process.exit(1);
+}
+
 mongoose
   .connect(URI)
-  .then(() => {
-    console.log("✅ Connected to MongoDB");
-  })
+  .then(() => console.log("Connected to MongoDB"))
   .catch((error) => {
-    console.log("❌ MongoDB connection error:", error);
+    console.error("MongoDB connection error:", error);
+    process.exit(1);
   });
 
 //defining route
 
 // cors middleware bhi hota hai
 
-app.use(cors());
+const corsOrigins = (process.env.CORS_ORIGINS || "http://localhost:5173")
+  .split(",")
+  .map((origin) => origin.trim());
+app.use(cors({ origin: corsOrigins }));
 app.use(express.json());
 
 

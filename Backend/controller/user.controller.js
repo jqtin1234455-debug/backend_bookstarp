@@ -4,6 +4,9 @@ import bcryptjs from 'bcryptjs'
 export const signup = async (req,res) => {
     try {
         const { fullname,email,password }=req.body;
+        if (!fullname || !email || !password) {
+            return res.status(400).json({message:"All fields are required"})
+        }
         const user = await User.findOne({email});
         if(user){
             return res.status(400).json({message:"User already exists"})
@@ -36,8 +39,11 @@ export const login = async (req,res) => {
     try {
         const { email,password }=req.body;
         const user = await User.findOne({email});
+        if (!user) {
+            return res.status(400).json({message:"invailed username or password"})
+        }
         const isMatch = await bcryptjs.compare(password,user.password)
-        if(!user || !isMatch){
+        if(!isMatch){
             return res.status(400).json({message:"invailed username or password"})
         }else{
             res.status(200).json({message:'Login successful' , user: {
